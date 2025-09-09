@@ -1,0 +1,41 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.ui.layout.form"
+	controllerName="com.bosch.rb1m.le.cparam.controller.Object" xmlns:html="http://www.w3.org/1999/xhtml">
+	<App>
+		<pages>
+			<Page id="idObjectPage" title="{i18n>title}" showNavButton="true" navButtonPress="onNavBack">
+				<subHeader>
+					<OverflowToolbar id="tbHeader">
+						<ToolbarSpacer/>
+						<Button id="btnCopy" text="{i18n>btnTextCopy}" tooltip="{i18n>btnTextCopy}" press="onCopy"/>
+						<Button id="btnEdit" text="{i18n>btnTextEdit}" type="Emphasized" tooltip="{i18n>btnTextEdit}" press="onEdit"/>
+						<Button id="btnDelete" text="{i18n>btnTextDelete}" tooltip="{i18n>btnTextDelete}" press="onDelete"/>
+					</OverflowToolbar>
+				</subHeader>
+				<content>
+					<f:SimpleForm id="idKeyForm" layout="ColumnLayout" title="{i18n>titleKeyForm}" columnsM="2" columnsL="3" columnsXL="3"/>
+					<Toolbar>
+						<ToolbarSpacer/>
+						<Label text="{i18n>labelShowEmptyParam}" visible="{ObjectPageSettings>/bShowNullParamOption}"/>
+						<Switch state="{ObjectPageSettings>/bShowNullParam}" customTextOn="{i18n>yes}" customTextOff="{i18n>no}"
+							visible="{ObjectPageSettings>/bShowNullParamOption}"/>
+					</Toolbar>
+					<TabContainer items="{ path: 'GroupQualifier>/' }" id="idTabContainer" itemSelect="onTabSelect" itemClose="itemCloseHandler">
+						<items>
+							<TabContainerItem key="{GroupQualifier>AreaOfUsage}" name="{GroupQualifier>AreaOfUsageText}"/>
+						</items>
+					</TabContainer>
+				</content>
+				<footer>
+					<OverflowToolbar id="tbBottom">
+						<Button id="messagePopoverBtn" visible="{=!!${message>/}.length}" icon="{ path: '/', formatter: '.buttonIconFormatter' }"
+							type="{ path: '/', formatter: '.buttonTypeFormatter' }" text="{path: '/', formatter: '.highestSeverityMessages' }"
+							press="onMessagePopoverPress"/>
+						<ToolbarSpacer/>
+						<Button id="btnSave" type="Emphasized" text="{i18n>btnTextSave}" tooltip="{i18n>btnTextSave}" press="onSave"/>
+						<Button id="btnCancel" text="{i18n>btnTextCancel}" tooltip="{i18n>btnTextCancel}" press="onCancel"/>
+					</OverflowToolbar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

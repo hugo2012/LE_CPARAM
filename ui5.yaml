@@ -1,0 +1,32 @@
+specVersion: "3.1"
+metadata:
+  name: com.bosch.rb1m.le.cparam
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: false
+        backend:
+          - path: /sap
+            url: http://d1m-https-sso:28
+            client: "011"
+            destination: D1M
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+          version: 1.84.23
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: com.bosch.rb1m.le.cparam
+        ui5Theme: sap_fiori_3

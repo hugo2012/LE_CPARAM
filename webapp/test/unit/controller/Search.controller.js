@@ -1,0 +1,1 @@
+sap.ui.define(["com/bosch/rb1m/le/cparam/controller/Search.controller"],function(e){"use strict";QUnit.module("Search Controller");QUnit.test("I should test the Search controller",function(o){var t=new e;t.onInit();o.ok(t)})});

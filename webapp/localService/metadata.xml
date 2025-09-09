@@ -1,0 +1,87 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData" Version="1.0">
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/></edmx:Reference>
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="cds_xrb1mxle_cp_metadata" xml:lang="en" sap:schema-version="1">
+			<EntityType Name="GroupDataType" sap:label="Configurable Parameters: Group" sap:content-version="1">
+				<Key><PropertyRef Name="GroupID"/></Key><Property Name="GroupID" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:text="GroupID_Text"
+					sap:label="Group"/><Property Name="GroupID_Text" Type="Edm.String" MaxLength="30" sap:label="Description" sap:creatable="false" sap:updatable="false"/><NavigationProperty Name="to_GroupKey" Relationship="cds_xrb1mxle_cp_metadata.assoc_25DE19918BBFA1038B31A3414C576803"
+					FromRole="FromRole_assoc_25DE19918BBFA1038B31A3414C576803" ToRole="ToRole_assoc_25DE19918BBFA1038B31A3414C576803"/><NavigationProperty Name="to_GroupQualifier" Relationship="cds_xrb1mxle_cp_metadata.assoc_26185C279835555E76AD566C93A17A68"
+					FromRole="FromRole_assoc_26185C279835555E76AD566C93A17A68" ToRole="ToRole_assoc_26185C279835555E76AD566C93A17A68"/></EntityType>
+			<EntityType Name="GroupQualifierType" sap:label="Configurable Parameters: Group Qualifier" sap:content-version="1">
+				<Key><PropertyRef Name="GroupID"/><PropertyRef Name="QualifierID"/></Key><Property Name="GroupID" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Group"/><Property Name="QualifierID" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:text="QualifierID_Text"
+					sap:label="Qualifier"/><Property Name="QualifierID_Text" Type="Edm.String" MaxLength="30" sap:label="Description" sap:creatable="false" sap:updatable="false"/><Property Name="Mandatory" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Mandatory"/><Property Name="QualDataType" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Type for Qualifier"
+					sap:quickinfo="Data Type for Qualifier"/><Property Name="DataTypeLength" Type="Edm.Byte" sap:label="Data Type Length"/><Property Name="AreaOfUsage" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:text="AreaOfUsage_Text"
+					sap:label="Area of Usage"/><Property Name="AreaOfUsage_Text" Type="Edm.String" MaxLength="30" sap:label="Description" sap:creatable="false" sap:updatable="false"/><Property Name="HasValueList" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Has Value List"/><NavigationProperty Name="to_Group" Relationship="cds_xrb1mxle_cp_metadata.assoc_DEE1563AE87D00D60413665B837B725F"
+					FromRole="FromRole_assoc_DEE1563AE87D00D60413665B837B725F" ToRole="ToRole_assoc_DEE1563AE87D00D60413665B837B725F"/></EntityType>
+			<EntityType Name="QualifierType" sap:label="Configurable Parameters: Qualifier" sap:content-version="1">
+				<Key><PropertyRef Name="QualifierID"/></Key><Property Name="QualifierID" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:text="QualifierID_Text"
+					sap:label="Qualifier"/><Property Name="QualifierID_Text" Type="Edm.String" MaxLength="30" sap:label="Description" sap:creatable="false" sap:updatable="false"/><Property Name="QualDataType" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Type for Qualifier"
+					sap:quickinfo="Data Type for Qualifier"/><Property Name="DataTypeLength" Type="Edm.Byte" sap:label="Data Type Length"/><Property Name="AreaOfUsage" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:text="AreaOfUsage_Text"
+					sap:label="Area of Usage"/><Property Name="AreaOfUsage_Text" Type="Edm.String" MaxLength="30" sap:label="Description" sap:creatable="false" sap:updatable="false"/><Property Name="HasValueList" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Has Value List"/><NavigationProperty Name="to_QualifierValue" Relationship="cds_xrb1mxle_cp_metadata.assoc_A38F3CC565292590B433BD66B63A430C"
+					FromRole="FromRole_assoc_A38F3CC565292590B433BD66B63A430C" ToRole="ToRole_assoc_A38F3CC565292590B433BD66B63A430C"/></EntityType>
+			<EntityType Name="GroupKeyType" sap:label="Configurable Parameters: Group Key" sap:content-version="1">
+				<Key><PropertyRef Name="GroupID"/><PropertyRef Name="GroupKeyField"/></Key><Property Name="GroupID" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Group"/><Property Name="GroupKeyField" Type="Edm.String" Nullable="false" MaxLength="30" sap:display-format="UpperCase" sap:label="Group Key Field"
+					sap:quickinfo="Group Key Field Name"/><Property Name="Mandatory" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Mandatory"/><Property Name="Readonly" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Read Only"/></EntityType>
+			<EntityType Name="QualifierValueType" sap:label="Configurable Parameters: Qualifier Value" sap:content-version="1">
+				<Key><PropertyRef Name="QualifierID"/><PropertyRef Name="QualValue"/></Key><Property Name="QualifierID" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Qualifier"/><Property Name="QualValue" Type="Edm.String" Nullable="false" MaxLength="80" sap:text="QualValue_Text" sap:label="Qual. Value"
+					sap:quickinfo="Qualifier Value"/><Property Name="QualValue_Text" Type="Edm.String" MaxLength="30" sap:label="Description" sap:creatable="false" sap:updatable="false"/></EntityType>
+			<Association Name="assoc_A38F3CC565292590B433BD66B63A430C" sap:content-version="1"><End Type="cds_xrb1mxle_cp_metadata.QualifierType" Multiplicity="1" Role="FromRole_assoc_A38F3CC565292590B433BD66B63A430C"/><End Type="cds_xrb1mxle_cp_metadata.QualifierValueType" Multiplicity="*" Role="ToRole_assoc_A38F3CC565292590B433BD66B63A430C"/></Association>
+			<Association Name="assoc_DEE1563AE87D00D60413665B837B725F" sap:content-version="1"><End Type="cds_xrb1mxle_cp_metadata.GroupQualifierType" Multiplicity="1" Role="FromRole_assoc_DEE1563AE87D00D60413665B837B725F"/><End Type="cds_xrb1mxle_cp_metadata.GroupDataType" Multiplicity="1" Role="ToRole_assoc_DEE1563AE87D00D60413665B837B725F"/></Association>
+			<Association Name="assoc_26185C279835555E76AD566C93A17A68" sap:content-version="1">
+				<End Type="cds_xrb1mxle_cp_metadata.GroupDataType" Multiplicity="1" Role="FromRole_assoc_26185C279835555E76AD566C93A17A68"><OnDelete Action="Cascade"/></End><End Type="cds_xrb1mxle_cp_metadata.GroupQualifierType" Multiplicity="*" Role="ToRole_assoc_26185C279835555E76AD566C93A17A68"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_assoc_26185C279835555E76AD566C93A17A68"><PropertyRef Name="GroupID"/></Principal>
+					<Dependent Role="ToRole_assoc_26185C279835555E76AD566C93A17A68"><PropertyRef Name="GroupID"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="assoc_25DE19918BBFA1038B31A3414C576803" sap:content-version="1"><End Type="cds_xrb1mxle_cp_metadata.GroupDataType" Multiplicity="1" Role="FromRole_assoc_25DE19918BBFA1038B31A3414C576803"/><End Type="cds_xrb1mxle_cp_metadata.GroupKeyType" Multiplicity="*" Role="ToRole_assoc_25DE19918BBFA1038B31A3414C576803"/></Association>
+			<EntityContainer Name="cds_xrb1mxle_cp_metadata_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true"
+				sap:supported-formats="atom json xlsx"><EntitySet Name="GroupData" EntityType="cds_xrb1mxle_cp_metadata.GroupDataType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/><EntitySet Name="GroupQualifier" EntityType="cds_xrb1mxle_cp_metadata.GroupQualifierType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/><EntitySet Name="Qualifier" EntityType="cds_xrb1mxle_cp_metadata.QualifierType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/><EntitySet Name="GroupKey" EntityType="cds_xrb1mxle_cp_metadata.GroupKeyType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/><EntitySet Name="QualifierValue" EntityType="cds_xrb1mxle_cp_metadata.QualifierValueType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/>
+				<AssociationSet Name="assoc_26185C279835555E76AD566C93A17A68" Association="cds_xrb1mxle_cp_metadata.assoc_26185C279835555E76AD566C93A17A68"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="GroupData" Role="FromRole_assoc_26185C279835555E76AD566C93A17A68"/><End EntitySet="GroupQualifier" Role="ToRole_assoc_26185C279835555E76AD566C93A17A68"/></AssociationSet>
+				<AssociationSet Name="assoc_25DE19918BBFA1038B31A3414C576803" Association="cds_xrb1mxle_cp_metadata.assoc_25DE19918BBFA1038B31A3414C576803"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="GroupData" Role="FromRole_assoc_25DE19918BBFA1038B31A3414C576803"/><End EntitySet="GroupKey" Role="ToRole_assoc_25DE19918BBFA1038B31A3414C576803"/></AssociationSet>
+				<AssociationSet Name="assoc_A38F3CC565292590B433BD66B63A430C" Association="cds_xrb1mxle_cp_metadata.assoc_A38F3CC565292590B433BD66B63A430C"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="Qualifier" Role="FromRole_assoc_A38F3CC565292590B433BD66B63A430C"/><End EntitySet="QualifierValue" Role="ToRole_assoc_A38F3CC565292590B433BD66B63A430C"/></AssociationSet>
+				<AssociationSet Name="assoc_DEE1563AE87D00D60413665B837B725F" Association="cds_xrb1mxle_cp_metadata.assoc_DEE1563AE87D00D60413665B837B725F"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="GroupQualifier" Role="FromRole_assoc_DEE1563AE87D00D60413665B837B725F"/><End EntitySet="GroupData" Role="ToRole_assoc_DEE1563AE87D00D60413665B837B725F"/></AssociationSet>
+			</EntityContainer>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="cds_xrb1mxle_cp_metadata.cds_xrb1mxle_cp_metadata_Entities"><Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+				<Annotation Term="Aggregation.ApplySupported">
+					<Record>
+						<PropertyValue Property="Transformations">
+							<Collection>
+								<String>aggregate</String>
+								<String>groupby</String>
+								<String>filter</String>
+							</Collection>
+						</PropertyValue><PropertyValue Property="Rollup" EnumMember="None"/></Record>
+				</Annotation>
+			</Annotations><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self"
+				href="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/rb1m/LE_A_CP_METADATA/$metadata"/><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version"
+				href="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/rb1m/LE_A_CP_METADATA/$metadata"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

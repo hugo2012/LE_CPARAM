@@ -1,0 +1,128 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData" Version="1.0">
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='')/$value"><edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/></edmx:Reference>
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="cds_xrb1mxle_cp_parameter" xml:lang="en" sap:schema-version="1">
+			<EntityType Name="ValueType" sap:label="Configurable Parameters: Parameter Value" sap:content-version="1">
+				<Key><PropertyRef Name="RbCustomer"/><PropertyRef Name="ShippingPoint"/><PropertyRef Name="ShipToParty"/><PropertyRef Name="QualifierID"/></Key><Property Name="RbCustomer" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="UpperCase" sap:label="RB Customer"
+					sap:updatable="false"/><Property Name="ShippingPoint" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Shipping Point"
+					sap:quickinfo="Shipping Point / Receiving Point" sap:updatable="false"/><Property Name="ShipToParty" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Ship-to party"
+					sap:updatable="false"/><Property Name="QualifierID" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Qualifier"/><Property Name="QualValue" Type="Edm.String" MaxLength="80" sap:text="QualValue_Text" sap:label="Qual. Value"
+					sap:quickinfo="Qualifier Value"/><Property Name="QualValue_Text" Type="Edm.String" MaxLength="30" sap:label="Description" sap:creatable="false" sap:updatable="false"/><NavigationProperty Name="to_ParamValueKey" Relationship="cds_xrb1mxle_cp_parameter.assoc_E57F28874F1AE33F11A60C572D0ADCAB"
+					FromRole="FromRole_assoc_E57F28874F1AE33F11A60C572D0ADCAB" ToRole="ToRole_assoc_E57F28874F1AE33F11A60C572D0ADCAB"/></EntityType>
+			<EntityType Name="ValueKeyType" sap:label="Configurable Parameters: Param Value key" sap:content-version="1">
+				<Key><PropertyRef Name="RbCustomer"/><PropertyRef Name="ShippingPoint"/><PropertyRef Name="ShipToParty"/></Key><Property Name="RbCustomer" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="UpperCase" sap:label="RB Customer"/><Property Name="ShippingPoint" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Shipping Point"
+					sap:quickinfo="Shipping Point / Receiving Point" sap:value-list="standard"/><Property Name="ShipToParty" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Ship To Party"
+					sap:quickinfo="Ship-to party" sap:value-list="standard"/><Property Name="GroupID" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Access Sequence" sap:quickinfo="Group"/><NavigationProperty Name="to_ParamValue" Relationship="cds_xrb1mxle_cp_parameter.assoc_8F46467BEA35852873828967826288B3"
+					FromRole="FromRole_assoc_8F46467BEA35852873828967826288B3" ToRole="ToRole_assoc_8F46467BEA35852873828967826288B3"/></EntityType>
+			<EntityType Name="I_Customer_VHType" sap:label="Customer" sap:value-list="true" sap:content-version="1">
+				<Key><PropertyRef Name="Customer"/></Key><Property Name="Customer" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:text="CustomerName"
+					sap:label="Customer" sap:quickinfo="Customer Number"/><Property Name="OrganizationBPName1" Type="Edm.String" MaxLength="35" sap:label="Name 1"/><Property Name="OrganizationBPName2" Type="Edm.String" MaxLength="35" sap:label="Name 2"/><Property Name="Country" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Country" sap:quickinfo="Country Key"/><Property Name="CityName" Type="Edm.String" MaxLength="35" sap:label="City"/><Property Name="StreetName" Type="Edm.String" MaxLength="35" sap:label="Street" sap:quickinfo="Street and House Number"/><Property Name="CustomerName" Type="Edm.String" MaxLength="80" sap:label="Customer Name" sap:quickinfo="Name of Customer"/><Property Name="CustomerAccountGroup" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Account group"
+					sap:quickinfo="Customer Account Group"/><Property Name="AuthorizationGroup" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Authorization"
+					sap:quickinfo="Authorization Group"/><Property Name="IsBusinessPurposeCompleted" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Purpose Complete Flag"
+					sap:quickinfo="Business Purpose Completed Flag"/></EntityType>
+			<EntityType Name="I_ShippingPointVHType" sap:label="Shipping Point" sap:value-list="true" sap:content-version="1">
+				<Key><PropertyRef Name="ShippingPoint"/></Key><Property Name="ShippingPoint" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:text="ShippingPoint_Text"
+					sap:label="Shipping Point" sap:quickinfo="Shipping Point / Receiving Point"/><Property Name="ShippingPoint_Text" Type="Edm.String" MaxLength="30" sap:label="Description" sap:creatable="false" sap:updatable="false"/><Property Name="ActiveDepartureCountry" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Country"
+					sap:quickinfo="Departure country (country from which the goods are sent)"/><Property Name="AddressID" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Address"/><Property Name="PickingConfirmation" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Pick Confirmation"
+					sap:quickinfo="Subject to Pick Confirmation"/></EntityType>
+			<Association Name="assoc_E57F28874F1AE33F11A60C572D0ADCAB" sap:content-version="1"><End Type="cds_xrb1mxle_cp_parameter.ValueType" Multiplicity="1" Role="FromRole_assoc_E57F28874F1AE33F11A60C572D0ADCAB"/><End Type="cds_xrb1mxle_cp_parameter.ValueKeyType" Multiplicity="1" Role="ToRole_assoc_E57F28874F1AE33F11A60C572D0ADCAB"/></Association>
+			<Association Name="assoc_8F46467BEA35852873828967826288B3" sap:content-version="1">
+				<End Type="cds_xrb1mxle_cp_parameter.ValueKeyType" Multiplicity="1" Role="FromRole_assoc_8F46467BEA35852873828967826288B3"><OnDelete Action="Cascade"/></End><End Type="cds_xrb1mxle_cp_parameter.ValueType" Multiplicity="*" Role="ToRole_assoc_8F46467BEA35852873828967826288B3"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_assoc_8F46467BEA35852873828967826288B3"><PropertyRef Name="ShipToParty"/><PropertyRef Name="ShippingPoint"/><PropertyRef Name="RbCustomer"/></Principal>
+					<Dependent Role="ToRole_assoc_8F46467BEA35852873828967826288B3"><PropertyRef Name="ShipToParty"/><PropertyRef Name="ShippingPoint"/><PropertyRef Name="RbCustomer"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<EntityContainer Name="cds_xrb1mxle_cp_parameter_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true"
+				sap:supported-formats="atom json xlsx"><EntitySet Name="Value" EntityType="cds_xrb1mxle_cp_parameter.ValueType" sap:content-version="1"/><EntitySet Name="ValueKey" EntityType="cds_xrb1mxle_cp_parameter.ValueKeyType" sap:searchable="true" sap:content-version="1"/><EntitySet Name="I_Customer_VH" EntityType="cds_xrb1mxle_cp_parameter.I_Customer_VHType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="I_ShippingPointVH" EntityType="cds_xrb1mxle_cp_parameter.I_ShippingPointVHType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/>
+				<AssociationSet Name="assoc_E57F28874F1AE33F11A60C572D0ADCAB" Association="cds_xrb1mxle_cp_parameter.assoc_E57F28874F1AE33F11A60C572D0ADCAB"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="Value" Role="FromRole_assoc_E57F28874F1AE33F11A60C572D0ADCAB"/><End EntitySet="ValueKey" Role="ToRole_assoc_E57F28874F1AE33F11A60C572D0ADCAB"/></AssociationSet>
+				<AssociationSet Name="assoc_8F46467BEA35852873828967826288B3" Association="cds_xrb1mxle_cp_parameter.assoc_8F46467BEA35852873828967826288B3"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ValueKey" Role="FromRole_assoc_8F46467BEA35852873828967826288B3"/><End EntitySet="Value" Role="ToRole_assoc_8F46467BEA35852873828967826288B3"/></AssociationSet>
+			</EntityContainer>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="cds_xrb1mxle_cp_parameter.ValueKeyType/ShippingPoint">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String=""/><PropertyValue Property="CollectionPath" String="I_ShippingPointVH"/><PropertyValue Property="SearchSupported" Bool="false"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="ShippingPoint"/><PropertyValue Property="ValueListProperty" String="ShippingPoint"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="ShippingPoint_Text"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="ActiveDepartureCountry"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="AddressID"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="PickingConfirmation"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="cds_xrb1mxle_cp_parameter.ValueKeyType/ShipToParty">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String=""/><PropertyValue Property="CollectionPath" String="I_Customer_VH"/><PropertyValue Property="SearchSupported" Bool="true"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="ShipToParty"/><PropertyValue Property="ValueListProperty" String="Customer"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="OrganizationBPName1"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="OrganizationBPName2"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Country"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="CityName"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="StreetName"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="CustomerName"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="cds_xrb1mxle_cp_parameter.cds_xrb1mxle_cp_parameter_Entities"><Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+				<Annotation Term="Aggregation.ApplySupported">
+					<Record>
+						<PropertyValue Property="Transformations">
+							<Collection>
+								<String>aggregate</String>
+								<String>groupby</String>
+								<String>filter</String>
+							</Collection>
+						</PropertyValue><PropertyValue Property="Rollup" EnumMember="None"/></Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="cds_xrb1mxle_cp_parameter.ValueType/RbCustomer"><Annotation Term="Core.Immutable"/></Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="cds_xrb1mxle_cp_parameter.ValueType/ShipToParty"><Annotation Term="Core.Immutable"/></Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="cds_xrb1mxle_cp_parameter.ValueType/ShippingPoint"><Annotation Term="Core.Immutable"/></Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="cds_xrb1mxle_cp_parameter.cds_xrb1mxle_cp_parameter_Entities/ValueKey">
+				<Annotation Term="Capabilities.NavigationRestrictions">
+					<Record>
+						<PropertyValue Property="RestrictedProperties">
+							<Collection>
+								<Record><PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_ParamValue"/>
+									<PropertyValue Property="InsertRestrictions">
+										<Record><PropertyValue Property="Insertable" Bool="true"/></Record>
+									</PropertyValue>
+								</Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self"
+				href="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/rb1m/LE_U_CP_PARAMETER/$metadata"/><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version"
+				href="https://D1M.WDISP.BOSCH.COM:443/sap/opu/odata/rb1m/LE_U_CP_PARAMETER/$metadata"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>
